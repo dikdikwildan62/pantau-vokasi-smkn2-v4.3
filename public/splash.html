@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PantauVokasi — Sinergi, Pantau Akurat, Vokasi Hebat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-sky: #E3F0F9;
+      --bg-white: #FFFFFF;
+      --teal-dark: #1C4B59;
+      --teal-slate: #568896;
+      --text-bottom: #111827;
+      --mint-light: #A7F3D0;
+      --mint-mid: #6EE7B7;
+      --mint-deep: #34D399;
+      --sky-pin-light: #93D5FA;
+      --sky-pin-mid: #5EB5EA;
+      --sky-pin-dark: #3B8CC9;
+      --bar-blue-1: #93C5FD;
+      --bar-blue-2: #5BA4E6;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.92);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-sky);
+      color: var(--teal-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       1. LATAR BELAKANG GRADASI HALUS (#E3F0F9 -> #FFFFFF)
+       ============================================================ */
+    .splash-screen {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(18px, 3.2vh, 36px) clamp(16px, 4vw, 48px) clamp(16px, 2.8vh, 28px);
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.78) 44%, rgba(227, 240, 249, 0.95) 85%, #E3F0F9 100%),
+        linear-gradient(180deg, #E3F0F9 0%, #F4FAFE 38%, #FFFFFF 64%, #E3F0F9 100%);
+      overflow: hidden;
+      opacity: 1;
+      transform: scale(1);
+      will-change: opacity, transform;
+    }
+
+    /* Cahaya diagonal lembut & grid halus seperti gambar referensi */
+    .bg-atmosphere {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-beam {
+      position: absolute;
+      border-radius: 999px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.72), rgba(227, 240, 249, 0));
+      filter: blur(2px);
+    }
+
+    .bg-beam--left {
+      width: 55vw;
+      height: 180px;
+      top: 12%;
+      left: -14%;
+      transform: rotate(-28deg);
+      opacity: 0.75;
+    }
+
+    .bg-beam--right {
+      width: 52vw;
+      height: 190px;
+      top: 18%;
+      right: -12%;
+      transform: rotate(28deg);
+      opacity: 0.7;
+    }
+
+    .bg-orb-topright {
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: clamp(200px, 26vw, 360px);
+      height: clamp(200px, 26vw, 360px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 211, 242, 0.36) 0%, rgba(227, 240, 249, 0) 70%);
+    }
+
+    .bg-floor-glow {
+      position: absolute;
+      left: 50%;
+      bottom: -8%;
+      transform: translateX(-50%);
+      width: min(1150px, 96vw);
+      height: 36vh;
+      background: radial-gradient(ellipse at center, rgba(203, 228, 246, 0.55) 0%, rgba(255, 255, 255, 0) 72%);
+    }
+
+    /* Garis konektor geometris tipis di belakang ilustrasi */
+    .bg-circuit-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.45;
+    }
+
+    /* ============================================================
+       2. ELEMEN MENGAMBANG (FLOATING UI) DI SEKELILING LAYAR
+       ============================================================ */
+    .floating-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .float-item {
+      position: absolute;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    /* Kartu Checklist Transparan Kiri Atas */
+    .ui-checklist-card {
+      top: clamp(5%, 7.5vh, 10%);
+      left: clamp(4%, 7.5vw, 10%);
+      width: clamp(92px, 10vw, 138px);
+      padding: 10px 11px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 14px 30px -10px rgba(28, 75, 89, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transform: rotate(-4deg);
+    }
+
+    .ui-checklist-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ui-checklist-row + .ui-checklist-row {
+      margin-top: 7px;
+    }
+
+    .ui-check-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ui-check-dot--coral { background: linear-gradient(135deg, #F8A5A5, #E97878); }
+    .ui-check-dot--sky   { background: linear-gradient(135deg, #9DD3FA, #6BB3E8); }
+    .ui-check-dot--mint  { background: linear-gradient(135deg, #9AE6C7, #59CBA2); }
+
+    .ui-line {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(148, 179, 201, 0.42);
+      flex: 1;
+    }
+
+    .ui-line--short {
+      flex: 0.62;
+    }
+
+    /* Lencana Bulat Bergerigi Hijau Mint Kiri Atas */
+    .ui-scalloped-badge {
+      top: clamp(16%, 19vh, 23%);
+      left: clamp(13%, 18vw, 22%);
+      width: clamp(54px, 6vw, 82px);
+      height: clamp(54px, 6vw, 82px);
+      filter: drop-shadow(0 12px 20px rgba(74, 155, 168, 0.24));
+    }
+
+    /* Pin Lokasi Peta Biru Muda Kiri Tengah */
+    .ui-pin-left {
+      top: clamp(32%, 34vh, 38%);
+      left: clamp(3%, 5vw, 7%);
+      width: clamp(30px, 3.2vw, 44px);
+      filter: drop-shadow(0 8px 14px rgba(59, 140, 201, 0.22));
+    }
+
+    /* Pin Lokasi Biru Muda Tengah Kiri (di samping HP) */
+    .ui-pin-mid {
+      top: clamp(46%, 48vh, 52%);
+      left: clamp(32%, 34.5vw, 37%);
+      width: clamp(34px, 3.6vw, 50px);
+      filter: drop-shadow(0 10px 18px rgba(59, 140, 201, 0.22));
+    }
+
+    /* Kapsul Progress Bar Bergaris Miring Pojok Kanan Atas */
+    .ui-progress-capsule {
+      top: clamp(6%, 8.5vh, 11%);
+      right: clamp(4%, 6.5vw, 8.5%);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: clamp(138px, 16vw, 215px);
+      height: clamp(26px, 2.8vw, 36px);
+      padding: 4px 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 12px 24px -8px rgba(28, 75, 89, 0.16),
+        inset 0 2px 4px rgba(148, 179, 201, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .ui-progress-track {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      border-radius: 999px;
+      background: rgba(214, 232, 246, 0.55);
+      overflow: hidden;
+      margin-right: 6px;
+    }
+
+    .ui-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background:
+        repeating-linear-gradient(
+          -55deg,
+          rgba(255, 255, 255, 0.42) 0px,
+          rgba(255, 255, 255, 0.42) 7px,
+          rgba(91, 164, 230, 0.08) 7px,
+          rgba(91, 164, 230, 0.08) 14px
+        ),
+        linear-gradient(90deg, var(--bar-blue-1) 0%, var(--bar-blue-2) 100%);
+      box-shadow: inset 0 -2px 4px rgba(28, 75, 89, 0.14);
+      will-change: width;
+    }
+
+    .ui-progress-badge {
+      width: clamp(22px, 2.5vw, 32px);
+      height: clamp(22px, 2.5vw, 32px);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #A7F3D0, #5FD2AE);
+      box-shadow: 0 4px 10px rgba(52, 211, 153, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Lencana Hijau Mint Kanan Atas */
+    .ui-mint-circle {
+      top: clamp(16%, 18.5vh, 22%);
+      right: clamp(14%, 19vw, 24%);
+      width: clamp(46px, 4.8vw, 66px);
+      height: clamp(46px, 4.8vw, 66px);
+      filter: drop-shadow(0 12px 22px rgba(74, 200, 165, 0.25));
+    }
+
+    /* Kaca Pembesar Kanan Tengah */
+    .ui-magnifier {
+      top: clamp(46%, 48vh, 53%);
+      right: clamp(33%, 35vw, 37.5%);
+      width: clamp(46px, 5vw, 70px);
+      filter: drop-shadow(0 12px 20px rgba(28, 75, 89, 0.18));
+    }
+
+    /* Roda Gigi Halus Kiri & Kanan */
+    .ui-gears-left {
+      top: clamp(41%, 43vh, 47%);
+      left: clamp(34%, 36.5vw, 39%);
+      width: clamp(42px, 4.4vw, 60px);
+      opacity: 0.72;
+    }
+
+    .ui-gears-right {
+      top: clamp(39%, 41vh, 45%);
+      right: clamp(26%, 28vw, 31%);
+      width: clamp(42px, 4.4vw, 58px);
+      opacity: 0.72;
+    }
+
+    /* Sparkles / Kilau Halus */
+    .ui-sparkle-1 {
+      top: 23%;
+      right: 17%;
+      width: 20px;
+    }
+
+    .ui-sparkle-2 {
+      top: 29%;
+      left: 29%;
+      width: 16px;
+    }
+
+    /* ============================================================
+       3. KONTEN TENGAH ATAS (LOGO + WORDMARK + SLOGAN)
+       ============================================================ */
+    .brand-header {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: clamp(4px, 1.2vh, 14px);
+    }
+
+    .logo-stage {
+      position: relative;
+      width: clamp(78px, 8.8vw, 118px);
+      height: clamp(88px, 9.8vw, 132px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.35);
+      will-change: transform, opacity;
+      filter: drop-shadow(0 12px 22px rgba(28, 75, 89, 0.18));
+    }
+
+    .logo-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .logo-img.is-loaded {
+      display: block;
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .logo-img.is-loaded + .logo-svg {
+      display: none;
+    }
+
+    .brand-wordmark {
+      margin-top: clamp(4px, 0.9vh, 10px);
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      opacity: 0;
+      transform: translateY(22px);
+      will-change: transform, opacity;
+    }
+
+    .word-pantau {
+      color: var(--teal-dark);
+    }
+
+    .word-vokasi {
+      color: var(--teal-slate);
+    }
+
+    .brand-slogan {
+      margin-top: clamp(4px, 0.7vh, 8px);
+      font-size: clamp(13px, 1.55vw, 19px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--teal-dark);
+      opacity: 0;
+      transform: translateY(20px);
+      will-change: transform, opacity;
+    }
+
+    /* ============================================================
+       4. ILUSTRASI UTAMA TENGAH BAWAH
+       ============================================================ */
+    .hero-illustration-wrap {
+      position: relative;
+      z-index: 3;
+      width: min(980px, 94vw);
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: clamp(4px, 1vh, 14px) auto;
+      opacity: 0;
+      transform: translateY(14px);
+      will-change: transform, opacity;
+    }
+
+    .hero-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: none;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 7%, #000 94%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 7%, #000 94%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+      mask-composite: intersect;
+      filter: drop-shadow(0 18px 34px rgba(28, 75, 89, 0.14));
+    }
+
+    .hero-img.is-loaded {
+      display: block;
+    }
+
+    .hero-fallback-svg {
+      width: min(860px, 92vw);
+      max-height: clamp(220px, 44vh, 430px);
+      height: auto;
+      display: block;
+    }
+
+    .hero-img.is-loaded + .hero-fallback-svg {
+      display: none;
+    }
+
+    /* ============================================================
+       5. TEKS PALING BAWAH
+       ============================================================ */
+    .bottom-caption {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      text-align: center;
+      padding-top: clamp(4px, 0.8vh, 10px);
+      opacity: 0;
+      transform: translateY(20px);
+      will-change: transform, opacity;
+    }
+
+    .bottom-caption p {
+      font-size: clamp(19px, 3.1vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #0E2A36;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85);
+    }
+
+    /* ============================================================
+       6. URUTAN ANIMASI & NAVIGASI PROPORSIONAL (9 DETIK)
+       0.0s - 1.7s : Logo zoom-in halus & membal
+       1.7s - 2.9s : Teks PantauVokasi & Slogan slide-up
+       2.9s - 7.2s : Ilustrasi & UI mengambang fade-in + float;
+                     Bar loading bergaris miring terisi penuh 0% -> 100%
+       6.0s - 8.1s : Teks bawah muncul terakhir dengan ukuran besar & tegas
+       8.1s - 9.0s : Seluruh layar fade-out mulus sebelum pindah ke login.html
+       ============================================================ */
+    @keyframes logoZoomBounce {
+      0% {
+        opacity: 0;
+        transform: scale(0.32);
+      }
+      58% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+      78% {
+        opacity: 1;
+        transform: scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideUpSoft {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bottomGrandPop {
+      0% {
+        opacity: 0;
+        transform: translateY(26px) scale(0.94);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeInScene {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeInElement {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    @keyframes gentleFloatTilted {
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-4deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(-2deg);
+      }
+    }
+
+    @keyframes progressFill {
+      0% {
+        width: 0%;
+      }
+      100% {
+        width: 100%;
+      }
+    }
+
+    @keyframes stripeGlide {
+      0% {
+        background-position: 0 0, 0 0;
+      }
+      100% {
+        background-position: 28px 0, 0 0;
+      }
+    }
+
+    @keyframes splashFadeOut {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.015);
+      }
+    }
+
+    /* Penerapan timeline animasi 9 detik */
+    .logo-stage {
+      animation: logoZoomBounce 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
+    }
+
+    .brand-wordmark {
+      animation: slideUpSoft 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.7s forwards;
+    }
+
+    .brand-slogan {
+      animation: slideUpSoft 0.75s cubic-bezier(0.16, 1, 0.3, 1) 2.1s forwards;
+    }
+
+    .hero-illustration-wrap {
+      animation:
+        fadeInScene 1.0s cubic-bezier(0.16, 1, 0.3, 1) 2.9s forwards,
+        gentleFloat 3.8s ease-in-out 3.9s infinite;
+    }
+
+    .float-item {
+      animation:
+        fadeInElement 0.85s ease-out 2.9s forwards,
+        gentleFloat 3.6s ease-in-out 3.3s infinite;
+    }
+
+    .ui-checklist-card {
+      animation:
+        fadeInElement 0.85s ease-out 2.9s forwards,
+        gentleFloatTilted 3.9s ease-in-out 3.2s infinite;
+    }
+
+    .ui-scalloped-badge {
+      animation:
+        fadeInElement 0.85s ease-out 3.02s forwards,
+        gentleFloat 3.4s ease-in-out 3.45s infinite;
+    }
+
+    .ui-mint-circle {
+      animation:
+        fadeInElement 0.85s ease-out 3.08s forwards,
+        gentleFloat 3.6s ease-in-out 3.55s infinite;
+    }
+
+    .ui-progress-capsule {
+      animation:
+        fadeInElement 0.75s ease-out 2.9s forwards,
+        gentleFloat 3.9s ease-in-out 3.55s infinite;
+    }
+
+    .ui-progress-fill {
+      animation:
+        progressFill 4.3s cubic-bezier(0.25, 0.8, 0.3, 1) 2.9s forwards,
+        stripeGlide 0.9s linear 2.9s infinite;
+    }
+
+    .bottom-caption {
+      animation: bottomGrandPop 0.95s cubic-bezier(0.16, 1, 0.3, 1) 6.0s forwards;
+    }
+
+    .splash-screen.is-exiting {
+      animation: splashFadeOut 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* ============================================================
+       7. RESPONSIF UNTUK TABLET & PONSEL
+       ============================================================ */
+    @media (max-width: 768px) {
+      .ui-checklist-card {
+        top: 3.5%;
+        left: 3.5%;
+        width: 82px;
+        padding: 7px 8px;
+        border-radius: 12px;
+      }
+
+      .ui-scalloped-badge {
+        top: 14%;
+        left: 5%;
+        width: 46px;
+        height: 46px;
+      }
+
+      .ui-progress-capsule {
+        top: 4%;
+        right: 3.5%;
+        width: 122px;
+        height: 24px;
+      }
+
+      .ui-mint-circle {
+        top: 13.5%;
+        right: 6%;
+        width: 42px;
+        height: 42px;
+      }
+
+      .ui-pin-mid,
+      .ui-magnifier,
+      .ui-gears-left,
+      .ui-gears-right {
+        display: none;
+      }
+
+      .ui-pin-left {
+        top: 26%;
+        left: 4%;
+        width: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-stage,
+      .brand-wordmark,
+      .brand-slogan,
+      .bottom-caption,
+      .hero-illustration-wrap,
+      .float-item {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .ui-progress-fill {
+        animation: none !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="splashScreen" class="splash-screen" role="status" aria-label="Memuat Aplikasi PantauVokasi">
+    <!-- Lapisan Latar Belakang Gradasi & Cahaya -->
+    <div class="bg-atmosphere" aria-hidden="true">
+      <div class="bg-orb-topright"></div>
+      <div class="bg-beam bg-beam--left"></div>
+      <div class="bg-beam bg-beam--right"></div>
+      <div class="bg-floor-glow"></div>
+      <svg class="bg-circuit-lines" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" fill="none">
+        <path d="M110 210 H360 L410 260 H540" stroke="#B7D7EE" stroke-width="1.5" stroke-dasharray="4 4" />
+        <path d="M1330 220 H1080 L1030 270 H900" stroke="#B7D7EE" stroke-width="1.5" stroke-dasharray="4 4" />
+        <path d="M240 160 V320" stroke="#CFE5F5" stroke-width="1.2" />
+        <path d="M1200 150 V310" stroke="#CFE5F5" stroke-width="1.2" />
+        <circle cx="540" cy="260" r="4" fill="#9BC7E7" />
+        <circle cx="900" cy="270" r="4" fill="#9BC7E7" />
+      </svg>
+    </div>
+
+    <!-- Elemen UI Mengambang (Floating UI) -->
+    <div class="floating-layer" aria-hidden="true">
+      <!-- Kartu Daftar Centang Transparan (Kiri Atas) -->
+      <div class="float-item ui-checklist-card">
+        <div class="ui-checklist-row">
+          <span class="ui-check-dot ui-check-dot--coral">
+            <svg width="8" height="8" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 6.3L5 8.8L9.5 3.4" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="ui-line"></span>
+        </div>
+        <div class="ui-checklist-row">
+          <span class="ui-check-dot ui-check-dot--sky">
+            <svg width="8" height="8" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 6.3L5 8.8L9.5 3.4" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="ui-line ui-line--short"></span>
+        </div>
+        <div class="ui-checklist-row">
+          <span class="ui-check-dot ui-check-dot--mint">
+            <svg width="8" height="8" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 6.3L5 8.8L9.5 3.4" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="ui-line"></span>
+        </div>
+      </div>
+
+      <!-- Lencana Bulat Bergerigi Hijau Mint dengan Centang Putih -->
+      <div class="float-item ui-scalloped-badge">
+        <svg viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="scallopGrad" x1="12" y1="12" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8DE6CA" />
+              <stop offset="55%" stop-color="#60C5B6" />
+              <stop offset="100%" stop-color="#4A8BC2" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M50 5 L58 10 L67 7 L73 15 L82 15 L84 24 L93 27 L91 36 L98 43 L93 51 L97 60 L90 66 L91 75 L82 78 L80 87 L71 87 L66 95 L57 91 L50 97 L43 91 L34 95 L29 87 L20 87 L18 78 L9 75 L10 66 L3 60 L7 51 L2 43 L9 36 L7 27 L16 24 L18 15 L27 15 L33 7 L42 10 Z"
+            fill="url(#scallopGrad)"
+          />
+          <circle cx="50" cy="51" r="27" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" />
+          <path d="M36 52 L45.5 61.5 L65 41" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- Kapsul Progress Bar Bergaris Miring Pojok Kanan Atas (Terisi Penuh 3.0s - 6.3s) -->
+      <div class="float-item ui-progress-capsule">
+        <div class="ui-progress-track">
+          <div class="ui-progress-fill"></div>
+        </div>
+        <div class="ui-progress-badge">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8.4L6.6 11.4L12.6 4.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Lencana Bulat Hijau Mint Kanan Atas -->
+      <div class="float-item ui-mint-circle">
+        <svg viewBox="0 0 72 72" fill="none">
+          <defs>
+            <linearGradient id="mintCircleGrad" x1="8" y1="8" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B1F2D9" />
+              <stop offset="100%" stop-color="#64D2B4" />
+            </linearGradient>
+          </defs>
+          <circle cx="36" cy="36" r="32" fill="url(#mintCircleGrad)" />
+          <circle cx="36" cy="36" r="27" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="2" />
+          <path d="M23 36.5L32 45.5L49 27.5" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- Kilau Bintang 4 Titik -->
+      <div class="float-item ui-sparkle-1">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" fill="#FFFFFF" />
+        </svg>
+      </div>
+      <div class="float-item ui-sparkle-2">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" fill="#FFFFFF" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         BAGIAN TENGAH ATAS: LOGO + PANTAU VOKASI + SLOGAN
+         ============================================================ -->
+    <header class="brand-header">
+      <div class="logo-stage">
+        <!-- Tag <img> sesuai spesifikasi; otomatis tampil jika file PNG tersedia -->
+        <img
+          id="brandLogoImg"
+          src="/assets/aistudio/PantauVokasi_3D_transparent.png"
+          alt="Logo PantauVokasi"
+          class="logo-img"
+        />
+
+        <!-- SVG Vektor Presisi sebagai Tampilan Default -->
+        <svg
+          class="logo-svg"
+          viewBox="0 0 180 205"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Logo PantauVokasi"
+        >
+          <defs>
+            <linearGradient id="pvGradMain" x1="25" y1="20" x2="155" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1C4B59" />
+              <stop offset="55%" stop-color="#275B6B" />
+              <stop offset="100%" stop-color="#568896" />
+            </linearGradient>
+            <linearGradient id="pvGradCap" x1="48" y1="6" x2="132" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#295A69" />
+              <stop offset="100%" stop-color="#6193A1" />
+            </linearGradient>
+          </defs>
+
+          <!-- Topi Wisuda / Toga di bagian atas -->
+          <path d="M90 8L137 26L90 42L43 26L90 8Z" fill="url(#pvGradCap)" />
+          <path d="M62 34V46C62 46 74 53 90 53C106 53 118 46 118 46V34L90 44L62 34Z" fill="#3D707F" />
+          <path d="M128 29V48" stroke="#568896" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="128" cy="51" r="3.4" fill="#568896" />
+
+          <!-- Bentuk Pin Lokasi Utama (#1C4B59 -> #568896) -->
+          <path
+            d="M90 39C53.5 39 24 68.1 24 104.2C24 146.4 76.2 187.5 86.2 195C88.5 196.7 91.5 196.7 93.8 195C103.8 187.5 156 146.4 156 104.2C156 68.1 126.5 39 90 39Z"
+            fill="url(#pvGradMain)"
+          />
+
+          <!-- Lingkaran Dalam Putih & Roda Gigi -->
+          <path
+            d="M90 54C61.8 54 39 76.8 39 105C39 133.2 61.8 156 90 156C118.2 156 141 133.2 141 105C141 76.8 118.2 54 90 54Z"
+            fill="#FFFFFF"
+            fill-opacity="0.96"
+          />
+
+          <!-- Gigi Roda Dalam (10 gigi simetris) -->
+          <g fill="url(#pvGradMain)">
+            <rect x="83.5" y="59" width="13" height="12" rx="3" />
+            <rect x="83.5" y="139" width="13" height="12" rx="3" />
+            <rect x="39" y="98.5" width="12" height="13" rx="3" />
+            <rect x="129" y="98.5" width="12" height="13" rx="3" />
+            <rect x="83.5" y="59" width="13" height="12" rx="3" transform="rotate(45 90 105)" />
+            <rect x="83.5" y="139" width="13" height="12" rx="3" transform="rotate(45 90 105)" />
+            <rect x="39" y="98.5" width="12" height="13" rx="3" transform="rotate(45 90 105)" />
+            <rect x="129" y="98.5" width="12" height="13" rx="3" transform="rotate(45 90 105)" />
+          </g>
+
+          <!-- Cincin Roda Gigi Utama -->
+          <circle cx="90" cy="105" r="35" fill="url(#pvGradMain)" />
+          <circle cx="90" cy="105" r="24" fill="#FFFFFF" />
+
+          <!-- Tanda Centang Ikonik Menjulur ke Kanan Atas -->
+          <path
+            d="M74 103.5L86.5 116.5L154 47"
+            stroke="#FFFFFF"
+            stroke-width="15"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M73 103.5L86.5 117L158 43"
+            stroke="url(#pvGradMain)"
+            stroke-width="9.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <h1 class="brand-wordmark">
+        <span class="word-pantau">Pantau</span><span class="word-vokasi">Vokasi</span>
+      </h1>
+      <p class="brand-slogan">Sinergi, Pantau Akurat, Vokasi Hebat</p>
+    </header>
+
+    <!-- ============================================================
+         BAGIAN TENGAH BAWAH: ILUSTRASI UTAMA (PLACEHOLDER PNG + FALLBACK SVG)
+         ============================================================ -->
+    <section class="hero-illustration-wrap" aria-label="Ilustrasi PantauVokasi">
+      <img
+        id="heroIllustrationImg"
+        src="/assets/aistudio/Promosi_PantauVokasi_3D.png"
+        alt="Ilustrasi Karakter 3D dan Mockup Aplikasi PantauVokasi"
+        class="hero-img"
+      />
+
+      <!-- Fallback Vektor Mockup HP & Tim Vokasi jika ilustrasi-pantauvokasi.png belum tersedia -->
+      <svg
+        class="hero-fallback-svg"
+        viewBox="0 0 920 390"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="stageFloor" x1="40" y1="300" x2="880" y2="370" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#D9ECFA" />
+            <stop offset="50%" stop-color="#EBF5FC" />
+            <stop offset="100%" stop-color="#D7EBF9" />
+          </linearGradient>
+          <linearGradient id="phoneBody" x1="370" y1="30" x2="540" y2="365" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#223549" />
+            <stop offset="100%" stop-color="#37516A" />
+          </linearGradient>
+          <linearGradient id="mapRoad" x1="395" y1="190" x2="525" y2="265" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F6E59C" />
+            <stop offset="100%" stop-color="#F0CA6C" />
+          </linearGradient>
+        </defs>
+
+        <!-- Platform Kiri (Sekolah: Siswa & Guru Pembimbing) -->
+        <path d="M55 295L265 255L345 318L135 362L55 295Z" fill="url(#stageFloor)" stroke="#FFFFFF" stroke-width="2" />
+        <!-- Siluet Karakter Kiri (4 Figur Ringkas) -->
+        <g opacity="0.95">
+          <!-- Siswa 1 -->
+          <rect x="96" y="182" width="26" height="58" rx="10" fill="#FFFFFF" stroke="#B7CFE0" />
+          <rect x="99" y="238" width="20" height="58" rx="6" fill="#5D748B" />
+          <circle cx="109" cy="162" r="14" fill="#EAC1A4" />
+          <path d="M95 160C95 150 123 150 123 160C119 152 99 152 95 160Z" fill="#2A3441" />
+          <!-- Siswi 2 -->
+          <rect x="136" y="190" width="24" height="50" rx="9" fill="#FFFFFF" stroke="#B7CFE0" />
+          <path d="M134 238H162L166 276H130L134 238Z" fill="#7D95AA" />
+          <rect x="139" y="274" width="6" height="24" rx="3" fill="#EAC1A4" />
+          <rect x="151" y="274" width="6" height="24" rx="3" fill="#EAC1A4" />
+          <circle cx="148" cy="171" r="13" fill="#F0C9AC" />
+          <path d="M134 170C134 157 162 157 162 172V183H134V170Z" fill="#323A46" />
+          <!-- Guru Pembimbing (Batik) -->
+          <rect x="175" y="168" width="34" height="68" rx="11" fill="#467CA8" />
+          <rect x="180" y="234" width="24" height="68" rx="6" fill="#253445" />
+          <circle cx="192" cy="147" r="15" fill="#E5B796" />
+          <path d="M177 144C178 133 206 133 207 144Z" fill="#3E4956" />
+          <!-- Instruktur / Mentor -->
+          <rect x="234" y="176" width="28" height="54" rx="10" fill="#274359" />
+          <rect x="237" y="228" width="22" height="72" rx="6" fill="#6F869B" />
+          <circle cx="248" cy="156" r="14" fill="#F1CAAF" />
+          <path d="M233 156C233 142 263 142 263 158C257 149 239 149 233 156Z" fill="#6D7A89" />
+        </g>
+
+        <!-- Mockup Smartphone 3D di Tengah -->
+        <g transform="rotate(6 460 195)">
+          <rect x="372" y="22" width="176" height="332" rx="28" fill="url(#phoneBody)" />
+          <rect x="380" y="30" width="160" height="316" rx="22" fill="#F7FBFF" />
+          <!-- Notch -->
+          <rect x="434" y="36" width="52" height="10" rx="5" fill="#1E2F40" />
+
+          <!-- Header dalam HP -->
+          <rect x="394" y="58" width="132" height="16" rx="8" fill="#E3F0F9" />
+          <rect x="430" y="61" width="60" height="10" rx="5" fill="#64B9EC" />
+
+          <!-- Kartu Checklist Hijau 1 & 2 dalam HP -->
+          <rect x="394" y="84" width="132" height="34" rx="10" fill="#FFFFFF" stroke="#DCEBF7" />
+          <rect x="401" y="92" width="18" height="18" rx="5" fill="#67D4B1" />
+          <path d="M405.5 101L408.8 104.2L414.5 97.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="426" y="95" width="56" height="5" rx="2.5" fill="#C7DCEB" />
+          <rect x="426" y="104" width="38" height="4" rx="2" fill="#DCEAF4" />
+          <circle cx="511" cy="101" r="7" fill="#7DE0BF" />
+
+          <rect x="394" y="124" width="132" height="34" rx="10" fill="#FFFFFF" stroke="#DCEBF7" />
+          <rect x="401" y="132" width="18" height="18" rx="5" fill="#67D4B1" />
+          <path d="M405.5 141L408.8 144.2L414.5 137.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="426" y="135" width="64" height="5" rx="2.5" fill="#C7DCEB" />
+          <rect x="426" y="144" width="42" height="4" rx="2" fill="#DCEAF4" />
+          <circle cx="511" cy="141" r="7" fill="#7DE0BF" />
+
+          <!-- Peta GPS dalam HP -->
+          <rect x="394" y="166" width="132" height="86" rx="12" fill="#E3F2EC" stroke="#D5E7F5" />
+          <path d="M396 226L458 186L524 218" stroke="url(#mapRoad)" stroke-width="8" stroke-linecap="round" />
+          <path d="M435 168L474 248" stroke="#FFFFFF" stroke-width="5" />
+          <!-- Pin Merah Lokasi DU/DI -->
+          <path d="M424 188C419 188 415 192 415 197C415 203.5 424 212 424 212C424 212 433 203.5 433 197C433 192 429 188 424 188Z" fill="#DF5A56" />
+          <circle cx="424" cy="197" r="3" fill="#FFFFFF" />
+          <path d="M492 184C487 184 483 188 483 193C483 199.5 492 208 492 208C492 208 501 199.5 501 193C501 188 497 184 492 184Z" fill="#DF5A56" />
+          <circle cx="492" cy="193" r="3" fill="#FFFFFF" />
+
+          <!-- Grafik Mini di Bawah Layar HP -->
+          <rect x="394" y="260" width="62" height="46" rx="10" fill="#FFFFFF" stroke="#DCEBF7" />
+          <circle cx="425" cy="283" r="14" fill="#6BB6EC" />
+          <path d="M425 283V269A14 14 0 0 1 438 287Z" fill="#69D3B2" />
+          <rect x="464" y="260" width="62" height="46" rx="10" fill="#FFFFFF" stroke="#DCEBF7" />
+          <rect x="473" y="286" width="7" height="14" rx="2" fill="#7D8FE8" />
+          <rect x="484" y="276" width="7" height="24" rx="2" fill="#5CB6EA" />
+          <rect x="495" y="280" width="7" height="20" rx="2" fill="#66D1B0" />
+          <rect x="506" y="270" width="7" height="30" rx="2" fill="#F2B863" />
+
+          <!-- Kartu Mengambang di Depan HP -->
+          <rect x="336" y="252" width="118" height="48" rx="12" fill="#7584DC" fill-opacity="0.92" />
+          <rect x="348" y="265" width="46" height="5" rx="2.5" fill="#FFFFFF" />
+          <rect x="348" y="275" width="32" height="5" rx="2.5" fill="rgba(255,255,255,0.65)" />
+          <circle cx="426" cy="276" r="13" fill="#A5E7F5" />
+          <path d="M426 276V263A13 13 0 0 1 438 280Z" fill="#1C4B59" />
+        </g>
+
+        <!-- Kartu Statistik Mengambang Kanan HP -->
+        <rect x="546" y="236" width="72" height="76" rx="12" fill="#FFFFFF" stroke="#DCEBF7" />
+        <rect x="557" y="276" width="9" height="24" rx="2.5" fill="#E87D7D" />
+        <rect x="571" y="266" width="9" height="34" rx="2.5" fill="#69D3B2" />
+        <rect x="585" y="256" width="9" height="44" rx="2.5" fill="#65B6EC" />
+        <rect x="599" y="268" width="9" height="32" rx="2.5" fill="#8C97E8" />
+
+        <!-- Platform Kanan (Industri / Workshop: Siswa & Pembimbing DU/DI) -->
+        <path d="M625 320L760 280L885 330L745 366L625 320Z" fill="url(#stageFloor)" stroke="#FFFFFF" stroke-width="2" />
+        <g opacity="0.95">
+          <!-- Teknisi / Siswi Kanan 1 -->
+          <rect x="668" y="196" width="26" height="54" rx="9" fill="#4E5B69" />
+          <rect x="671" y="248" width="20" height="56" rx="5" fill="#37434F" />
+          <circle cx="681" cy="176" r="13" fill="#EAC1A4" />
+          <!-- Pembimbing DU/DI -->
+          <rect x="738" y="176" width="28" height="52" rx="10" fill="#2A4A62" />
+          <rect x="741" y="226" width="22" height="68" rx="6" fill="#6C8297" />
+          <circle cx="752" cy="156" r="14" fill="#F0CBB0" />
+          <!-- Meja Kerja Workshop + Laptop -->
+          <rect x="706" y="244" width="124" height="10" rx="4" fill="#E6F1FA" stroke="#C5DCEB" />
+          <rect x="716" y="254" width="6" height="60" rx="2" fill="#BFD5E6" />
+          <rect x="814" y="254" width="6" height="60" rx="2" fill="#BFD5E6" />
+          <path d="M744 244L752 222H778L770 244H744Z" fill="#9CB3C6" />
+          <!-- Siswa Praktik Kanan -->
+          <rect x="794" y="188" width="28" height="56" rx="9" fill="#515D6B" />
+          <rect x="797" y="242" width="22" height="68" rx="6" fill="#343F4C" />
+          <circle cx="808" cy="168" r="13" fill="#E4B594" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- ============================================================
+         TEKS PALING BAWAH
+         ============================================================ -->
+    <footer class="bottom-caption">
+      <p>Solusi Pemantauan Magang SMK Terintegrasi</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var TOTAL_DURATION_MS = 9000;
+      var FADE_OUT_AT_MS = 8100;
+      var TARGET_URL = "/";
+
+      var splashEl = document.getElementById("splashScreen");
+      var logoImg = document.getElementById("brandLogoImg");
+      var heroImg = document.getElementById("heroIllustrationImg");
+
+      // Tampilkan tag <img> jika berkas gambar lokal tersedia di folder yang sama;
+      // jika belum tersedia, tampilan SVG presisi default tetap aktif tanpa ikon gambar rusak.
+      function bindOptionalImage(imgEl) {
+        if (!imgEl) return;
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          imgEl.classList.add("is-loaded");
+        }
+        imgEl.addEventListener("load", function () {
+          if (imgEl.naturalWidth > 0) {
+            imgEl.classList.add("is-loaded");
+          }
+        });
+        imgEl.addEventListener("error", function () {
+          imgEl.classList.remove("is-loaded");
+        });
+      }
+
+      bindOptionalImage(logoImg);
+      bindOptionalImage(heroImg);
+
+      // Detik 8.1 - 9.0: Transisi fade-out mulus seluruh layar
+      var fadeOutTimer = window.setTimeout(function () {
+        if (splashEl) {
+          splashEl.classList.add("is-exiting");
+        }
+      }, FADE_OUT_AT_MS);
+
+      // Tepat Detik ke-9.0: Pindah otomatis ke halaman utama (login.html)
+      var redirectTimer = window.setTimeout(function () {
+        window.location.replace(TARGET_URL);
+      }, TOTAL_DURATION_MS);
+
+      // Bersihkan timer apabila halaman ditinggalkan lebih awal
+      window.addEventListener("pagehide", function () {
+        window.clearTimeout(fadeOutTimer);
+        window.clearTimeout(redirectTimer);
+      });
+    })();
+  </script>
+</body>
+</html>

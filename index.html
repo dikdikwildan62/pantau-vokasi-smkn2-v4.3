@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PantauVokasi — Monitoring PKL &amp; Prakerin Terpadu</title>
+    <meta
+      name="description"
+      content="Aplikasi monitoring PKL/Prakerin terintegrasi untuk Siswa, Guru Pembimbing, Pembimbing Industri/DUDI, dan Admin Sekolah. Sinergi, Pantau Tepat, Vokasi Hebat."
+    />
+    <meta property="og:title" content="PantauVokasi — Monitoring PKL &amp; Prakerin Terpadu" />
+    <meta
+      property="og:description"
+      content="Sinergi, Pantau Tepat, Vokasi Hebat. Platform monitoring PKL untuk Siswa, Guru Pembimbing, DUDI, dan Admin Sekolah."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('pantauvokasi_theme');
+          if (t !== 'default' && t !== 'bright' && t !== 'dark' && t !== 'glossy') {
+            t = 'default';
+          }
+          document.documentElement.dataset.theme = t;
+          document.documentElement.classList.toggle('dark', t === 'dark');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'default';
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

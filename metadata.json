@@ -1,0 +1,6 @@
+{
+  "name": "PantauVokasi",
+  "description": "Aplikasi monitoring PKL/Prakerin terintegrasi untuk Siswa, Guru Pembimbing, Pembimbing Industri/DUDI, dan Admin Sekolah. Sinergi, Pantau Tepat, Vokasi Hebat.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
